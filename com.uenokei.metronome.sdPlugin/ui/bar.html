@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>Bar Accent Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <div class="pi-note">
+        <b>押すたびに小節の入切が変わります。</b>
+        切ると 1 拍目は無音ではなく拍の音になります。
+    </div>
+
+    <!-- 単位はメトロノーム全体の設定なので global。どのキーから変えても同じ値。 -->
+    <sdpi-item label="小節">
+        <sdpi-checkbox setting="bar" global default="true"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="1 小節の拍数">
+        <sdpi-range setting="beatsPerBar" global min="1" max="12" step="1" default="4" showlabels></sdpi-range>
+    </sdpi-item>
+
+    <sdpi-item label="Color">
+        <sdpi-select setting="color" default="white">
+            <option value="white">ホワイト</option>
+            <option value="amber">アンバー</option>
+            <option value="mint">ミント</option>
+            <option value="sky">スカイ</option>
+            <option value="lavender">ラベンダー</option>
+            <option value="rose">ローズ</option>
+            <option value="coral">コーラル</option>
+            <option value="lime">ライム</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Frame">
+        <sdpi-select setting="frame" default="none">
+            <option value="none">なし</option>
+            <option value="on">あり（文字と同じ色）</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+        <sdpi-select setting="background" default="black">
+            <option value="black">ブラック</option>
+            <option value="charcoal">チャコール</option>
+            <option value="slate">スレート</option>
+            <option value="navy">ネイビー</option>
+            <option value="moss">モス</option>
+            <option value="plum">プラム</option>
+            <option value="wine">ワイン</option>
+            <option value="olive">オリーブ</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>キーの目盛りが状態です。</b>
+        1 本目が高ければ入、4 本とも同じ高さなら切。
+    </div>
+</body>
+
+</html>

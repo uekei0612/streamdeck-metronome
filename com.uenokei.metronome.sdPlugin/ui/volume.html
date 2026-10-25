@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>Click Volume Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <sdpi-item label="Layout">
+        <sdpi-select setting="half" default="single">
+            <option value="single">1 キー</option>
+            <option value="upper">上げる</option>
+            <option value="lower">下げる</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Step size">
+        <sdpi-select setting="step" default="5">
+            <option value="-20">-20%</option>
+            <option value="-10">-10%</option>
+            <option value="-5">-5%</option>
+            <option value="-1">-1%</option>
+            <option value="1">+1%</option>
+            <option value="5">+5%</option>
+            <option value="10">+10%</option>
+            <option value="20">+20%</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>「上げる」「下げる」は 2 キーを縦に並べて 1 本のフェーダーにします。</b>
+        上のキーが 50〜100%、下のキーが 0〜50% を受け持ちます。
+    </div>
+
+    <div class="pi-note">
+        1 キーのときは <b>Step size の符号で向きが決まります</b>。
+        押しっぱなしで連続して動きます。
+    </div>
+
+    <!-- 音量はメトロノーム全体の設定なので global。どのキーから変えても同じ値。 -->
+    <sdpi-item label="Volume">
+        <sdpi-range setting="volume" global min="0" max="100" step="5" default="100" showlabels></sdpi-range>
+    </sdpi-item>
+
+    <sdpi-item label="Click">
+        <sdpi-checkbox setting="sound" global default="true" label="鳴らす"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="Color">
+        <sdpi-select setting="color" default="white">
+            <option value="white">ホワイト</option>
+            <option value="amber">アンバー</option>
+            <option value="mint">ミント</option>
+            <option value="sky">スカイ</option>
+            <option value="lavender">ラベンダー</option>
+            <option value="rose">ローズ</option>
+            <option value="coral">コーラル</option>
+            <option value="lime">ライム</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Frame">
+        <sdpi-select setting="frame" default="none">
+            <option value="none">なし</option>
+            <option value="on">あり（文字と同じ色）</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+        <sdpi-select setting="background" default="black">
+            <option value="black">ブラック</option>
+            <option value="charcoal">チャコール</option>
+            <option value="slate">スレート</option>
+            <option value="navy">ネイビー</option>
+            <option value="moss">モス</option>
+            <option value="plum">プラム</option>
+            <option value="wine">ワイン</option>
+            <option value="olive">オリーブ</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>「鳴らす」を切っている間はキーに MUTE と出ます。</b>
+        テンポや MIDI クロックはそのまま動きます。
+    </div>
+
+    <div class="pi-note">
+        拍数・音色・出力先は <b>Tap Metronome の設定画面</b>にあります（全キー共通）。
+    </div>
+    <script src="palette.js"></script>
+</body>
+
+</html>

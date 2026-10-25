@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>Tempo +/- Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <sdpi-item label="Step size">
+        <sdpi-select setting="delta" default="1">
+            <option value="-10">-10</option>
+            <option value="-5">-5</option>
+            <option value="-1">-1</option>
+            <option value="1">+1</option>
+            <option value="5">+5</option>
+            <option value="10">+10</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="BPM">
+        <sdpi-checkbox setting="showBpm" label="キーに BPM も出す"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="Color">
+        <sdpi-select setting="color" default="white">
+            <option value="white">ホワイト</option>
+            <option value="amber">アンバー</option>
+            <option value="mint">ミント</option>
+            <option value="sky">スカイ</option>
+            <option value="lavender">ラベンダー</option>
+            <option value="rose">ローズ</option>
+            <option value="coral">コーラル</option>
+            <option value="lime">ライム</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Frame">
+        <sdpi-select setting="frame" default="none">
+            <option value="none">なし</option>
+            <option value="on">あり（文字と同じ色）</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+        <sdpi-select setting="background" default="black">
+            <option value="black">ブラック</option>
+            <option value="charcoal">チャコール</option>
+            <option value="slate">スレート</option>
+            <option value="navy">ネイビー</option>
+            <option value="moss">モス</option>
+            <option value="plum">プラム</option>
+            <option value="wine">ワイン</option>
+            <option value="olive">オリーブ</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>押しっぱなしで連続、1.5 秒を過ぎると速くなります。</b>
+        停止中に押すと 120 BPM から。<b>拍の位置は保たれる</b>ので音は途切れません。
+    </div>
+
+    <div class="pi-note">
+        拍数・音の有無・出力先は <b>Tap Metronome の設定画面</b>にあります（全キー共通）。
+    </div>
+    <script src="palette.js"></script>
+</body>
+
+</html>

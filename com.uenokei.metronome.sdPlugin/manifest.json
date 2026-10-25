@@ -1,0 +1,107 @@
+{
+	"Name": "Metronome",
+	"Version": "0.1.0.0",
+	"Author": "uenokei",
+	"Actions": [
+		{
+			"Name": "Tap Metronome",
+			"UUID": "com.uenokei.metronome.tap",
+			"Icon": "imgs/actions/tap/icon",
+			"Tooltip": "拍に合わせて叩くとテンポが決まり、キーが拍で点滅します。長押しで停止。",
+			"PropertyInspectorPath": "ui/metronome.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/tap/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Tempo +/-",
+			"UUID": "com.uenokei.metronome.nudge",
+			"Icon": "imgs/actions/nudge/icon",
+			"Tooltip": "テンポを増減します。押しっぱなしで連続して変わります。",
+			"PropertyInspectorPath": "ui/nudge.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/nudge/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Click Volume",
+			"UUID": "com.uenokei.metronome.volume",
+			"Icon": "imgs/actions/volume/icon",
+			"Tooltip": "クリック音の音量を上げ下げします。押しっぱなしで連続、上下 2 キーで 1 本のフェーダーにもできます。",
+			"PropertyInspectorPath": "ui/volume.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Bar Accent",
+			"UUID": "com.uenokei.metronome.bar",
+			"Icon": "imgs/actions/bar/icon",
+			"Tooltip": "小節の頭を別のトーンにするかを切り替えます。切ると 1 拍目は無音ではなく拍の音になります。",
+			"PropertyInspectorPath": "ui/bar.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/bar/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Tempo Preset",
+			"UUID": "com.uenokei.metronome.preset",
+			"Icon": "imgs/actions/preset/icon",
+			"Tooltip": "登録したテンポに切り替えます。長押しで現在のテンポを記憶します。",
+			"PropertyInspectorPath": "ui/preset.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/preset/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		}
+	],
+	"Category": "Metronome",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "練習用メトロノーム。タップテンポと視覚表示",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "disabled"
+	},
+	"UUID": "com.uenokei.metronome"
+}

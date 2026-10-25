@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>Metronome Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <sdpi-item label="Average">
+        <sdpi-select setting="tapWindow" default="8">
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+            <option value="12">12</option>
+            <option value="16">16</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Reset">
+        <sdpi-select setting="resetAfter" default="3">
+            <option value="0">しない</option>
+            <option value="3">3 秒</option>
+            <option value="10">10 秒</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <!--
+        以下はメトロノーム全体の設定なので global。どのキーの設定画面から変えても
+        同じ場所を指す。
+    -->
+    <sdpi-item label="1 小節の拍数">
+        <sdpi-range setting="beatsPerBar" global min="1" max="12" step="1" default="4" showlabels></sdpi-range>
+    </sdpi-item>
+
+    <!--
+        単位は Logic のクリックと同じ 4 つ (小節 / グループ / 拍 / ディビジョン)。
+        グループとディビジョンは**中身の有無がそのまま入切**なので、チェックボックスを
+        別に置かない (片方だけ変えて鳴らない事故を作らないため)。
+    -->
+    <sdpi-item label="小節">
+        <sdpi-checkbox setting="bar" global default="true"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="グループ">
+        <sdpi-textfield setting="group" global placeholder="3+2+2"></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="拍">
+        <sdpi-checkbox setting="beat" global default="true"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="ディビジョン">
+        <sdpi-select setting="division" global default="1">
+            <option value="1">鳴らさない</option>
+            <option value="2">2 分割（裏拍）</option>
+            <option value="3">3 分割（3 連符）</option>
+            <option value="4">4 分割</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="クリック音">
+        <sdpi-checkbox setting="sound" global default="true" label="鳴らす"></sdpi-checkbox>
+    </sdpi-item>
+
+    <sdpi-item label="Volume">
+        <sdpi-range setting="volume" global min="0" max="100" step="5" default="100" showlabels></sdpi-range>
+    </sdpi-item>
+
+    <!-- 一覧は config.json の clicks から作る (palette.js)。細かい値もそこで変えられる -->
+    <sdpi-item label="Click">
+        <sdpi-select setting="click" global default="classic">
+            <option value="classic">クラシック</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <!--
+        出力先の一覧は機器の抜き差しで変わるので config.json には置けない。
+        datasource でプラグインに問い合わせ、そのときの実機の一覧を出す
+        (受け側は plugin.ts の DEVICE_SOURCE)。
+    -->
+    <sdpi-item label="音の出力先">
+        <sdpi-select setting="outputDevice" global datasource="audioDevices" default=""></sdpi-select>
+    </sdpi-item>
+
+    <!--
+        MIDI クロック (24 PPQN) の送り先。ディレイのタイムなどを追従させる用。
+        一覧は出力先と同じく実機に問い合わせる (受け側は plugin.ts の MIDI_SOURCE)。
+    -->
+    <sdpi-item label="Midi Out port">
+        <sdpi-select setting="midiClock" global datasource="midiDestinations" default=""></sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="音とのずれ補正">
+        <sdpi-range setting="soundOffset" global min="-200" max="200" step="10" default="0" showlabels></sdpi-range>
+    </sdpi-item>
+
+    <sdpi-item label="Color">
+        <sdpi-select setting="color" default="white">
+            <option value="white">ホワイト</option>
+            <option value="amber">アンバー</option>
+            <option value="mint">ミント</option>
+            <option value="sky">スカイ</option>
+            <option value="lavender">ラベンダー</option>
+            <option value="rose">ローズ</option>
+            <option value="coral">コーラル</option>
+            <option value="lime">ライム</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Frame">
+        <sdpi-select setting="frame" default="none">
+            <option value="none">なし</option>
+            <option value="on">あり（文字と同じ色）</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+        <sdpi-select setting="background" default="black">
+            <option value="black">ブラック</option>
+            <option value="charcoal">チャコール</option>
+            <option value="slate">スレート</option>
+            <option value="navy">ネイビー</option>
+            <option value="moss">モス</option>
+            <option value="plum">プラム</option>
+            <option value="wine">ワイン</option>
+            <option value="olive">オリーブ</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>止まっているときに 1 回叩くと鳴り始めます。</b>
+        続けて拍に合わせて叩くとテンポがそれに追従します。
+        <b>鳴っている最中の 1 回目は今の数えを乱しません</b> — 合わせるのは 2 回目からです。
+        <b>長押しで停止します。</b>
+    </div>
+
+    <div class="pi-note">
+        <b>1 か所で鳴るのは 1 つだけです。</b>
+        小節の頭 → グループの頭 → それ以外の拍、の順に譲るので、
+        <b>「小節」を切ると 1 拍目は拍の音</b>になります。
+    </div>
+
+    <div class="pi-note">
+        <b>「クリック音を鳴らす」を切っても MIDI クロックは出ます。</b>
+        音を出さずにラックだけ追従させたいときはそうしてください。
+    </div>
+
+    <details>
+        <summary>もう少し詳しく</summary>
+        <p>
+            タップ・増減・プリセットの各キーは<b>1 つのメトロノームを共有</b>します。
+        </p>
+        <p>
+            <b>グループは区切りかたを書きます</b>（<code>3+2+2</code>）。
+            数字ひとつなら等分（<code>3</code> は 3 拍ごと）、1 小節の拍数に足りなければ
+            繰り返します。<b>空なら鳴りません。</b>
+        </p>
+        <p>
+            キーは<b>小節で全開、グループで中間、拍で薄く</b>光ります。
+            <b>光り方は鳴らす単位を切っても変わりません</b> — 今どこかを読むためのものなので、
+            ディビジョンだけ鳴らしていても点滅は拍のままです。
+        </p>
+        <p>
+            <b>鳴っている最中に出力先を変えると、その時点から拍を数え直します。</b>
+            クリック音は macOS のみです。
+        </p>
+        <p>
+            MIDI クロックは <b>24 PPQN</b>（開始で Start、停止で Stop）で、
+            <b>クリック音と同じ拍の上に乗せて</b>います。
+            <b>機材の電源が入っていないと一覧から消えますが、設定は残ります。</b>
+        </p>
+    </details>
+    <script src="palette.js"></script>
+</body>
+
+</html>

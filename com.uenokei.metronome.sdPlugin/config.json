@@ -1,0 +1,190 @@
+{
+  "themes": {
+    "white": {
+      "label": "ホワイト",
+      "hex": "#e9edf0"
+    },
+    "amber": {
+      "label": "アンバー",
+      "hex": "#f2c879"
+    },
+    "mint": {
+      "label": "ミント",
+      "hex": "#84dcb8"
+    },
+    "sky": {
+      "label": "スカイ",
+      "hex": "#8ecdf0"
+    },
+    "lavender": {
+      "label": "ラベンダー",
+      "hex": "#bda9ee"
+    },
+    "rose": {
+      "label": "ローズ",
+      "hex": "#f0a5bb"
+    },
+    "coral": {
+      "label": "コーラル",
+      "hex": "#f5ad8e"
+    },
+    "lime": {
+      "label": "ライム",
+      "hex": "#c6dd86"
+    }
+  },
+  "backgrounds": {
+    "black": {
+      "label": "ブラック",
+      "hex": "#141414"
+    },
+    "charcoal": {
+      "label": "チャコール",
+      "hex": "#2c3238"
+    },
+    "slate": {
+      "label": "スレート",
+      "hex": "#25303d"
+    },
+    "navy": {
+      "label": "ネイビー",
+      "hex": "#1b2c4a"
+    },
+    "moss": {
+      "label": "モス",
+      "hex": "#1e3527"
+    },
+    "plum": {
+      "label": "プラム",
+      "hex": "#33203f"
+    },
+    "wine": {
+      "label": "ワイン",
+      "hex": "#3d1f2a"
+    },
+    "olive": {
+      "label": "オリーブ",
+      "hex": "#333517"
+    },
+    "teal": {
+      "label": "ティール",
+      "hex": "#14302f"
+    },
+    "indigo": {
+      "label": "インディゴ",
+      "hex": "#1e2040"
+    },
+    "brown": {
+      "label": "ブラウン",
+      "hex": "#2e2118"
+    },
+    "silver": {
+      "label": "シルバー",
+      "hex": "#cbd1d6"
+    },
+    "sage": {
+      "label": "セージ",
+      "hex": "#ccd7cc"
+    },
+    "paper": {
+      "label": "ペーパー",
+      "hex": "#eae3d6"
+    },
+    "white": {
+      "label": "ホワイト",
+      "hex": "#f3f5f7"
+    }
+  },
+  "clicks": {
+    "classic": {
+      "label": "クラシック",
+      "wave": "sine",
+      "barFreq": 1760,
+      "groupFreq": 1320,
+      "beatFreq": 880,
+      "divisionFreq": 880,
+      "decayMs": 8,
+      "lengthMs": 30,
+      "barGain": 0.9,
+      "groupGain": 0.7,
+      "beatGain": 0.55,
+      "divisionGain": 0.25
+    },
+    "wood": {
+      "label": "ウッド",
+      "wave": "sine",
+      "barFreq": 2400,
+      "groupFreq": 1900,
+      "beatFreq": 1500,
+      "divisionFreq": 1500,
+      "decayMs": 3,
+      "lengthMs": 16,
+      "barGain": 0.95,
+      "groupGain": 0.75,
+      "beatGain": 0.6,
+      "divisionGain": 0.28
+    },
+    "tick": {
+      "label": "ティック",
+      "wave": "noise",
+      "barFreq": 1,
+      "groupFreq": 1,
+      "beatFreq": 1,
+      "divisionFreq": 1,
+      "decayMs": 1.5,
+      "lengthMs": 10,
+      "barGain": 0.8,
+      "groupGain": 0.6,
+      "beatGain": 0.45,
+      "divisionGain": 0.2
+    },
+    "beep": {
+      "label": "ビープ",
+      "wave": "square",
+      "barFreq": 1200,
+      "groupFreq": 1000,
+      "beatFreq": 800,
+      "divisionFreq": 800,
+      "decayMs": 20,
+      "lengthMs": 45,
+      "barGain": 0.5,
+      "groupGain": 0.4,
+      "beatGain": 0.32,
+      "divisionGain": 0.15
+    },
+    "soft": {
+      "label": "ソフト",
+      "wave": "triangle",
+      "barFreq": 1046,
+      "groupFreq": 880,
+      "beatFreq": 698,
+      "divisionFreq": 698,
+      "decayMs": 18,
+      "lengthMs": 50,
+      "barGain": 0.85,
+      "groupGain": 0.65,
+      "beatGain": 0.5,
+      "divisionGain": 0.22
+    }
+  },
+  "defaultTheme": "white",
+  "defaultBackground": "black",
+  "defaultClick": "classic",
+  "beatOpacity": 0.45,
+  "groupOpacity": 0.72,
+  "idleOpacity": 0.5,
+  "subTextOpacity": 0.6,
+  "frameWidth": 8,
+  "flashMaxMs": 120,
+  "flashRatio": 0.35,
+  "longPressMs": 700,
+  "bpmMin": 20,
+  "bpmMax": 400,
+  "defaultBpm": 120,
+  "minTapIntervalMs": 50,
+  "outlierRatio": 1.6,
+  "repeatDelayMs": 400,
+  "repeatStartMs": 120,
+  "repeatFastMs": 50,
+  "accelerateAfterMs": 1500
+}

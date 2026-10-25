@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="ja">
+    <title>Tempo Preset Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+    <link rel="stylesheet" href="_style.css" />
+</head>
+
+<body>
+    <!--
+        スライダーだと 1 刻みで狙った値に合わせるのが難しいので直接入力にする。
+        値は文字列で届くが、プラグイン側 (settings.ts の num) で数値化・範囲丸めをする。
+    -->
+    <sdpi-item label="BPM">
+        <sdpi-textfield setting="bpm" pattern="/^[0-9]{1,3}$/" placeholder="120" required></sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Color">
+        <sdpi-select setting="color" default="white">
+            <option value="white">ホワイト</option>
+            <option value="amber">アンバー</option>
+            <option value="mint">ミント</option>
+            <option value="sky">スカイ</option>
+            <option value="lavender">ラベンダー</option>
+            <option value="rose">ローズ</option>
+            <option value="coral">コーラル</option>
+            <option value="lime">ライム</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Background">
+        <sdpi-select setting="background" default="black">
+            <option value="black">ブラック</option>
+            <option value="charcoal">チャコール</option>
+            <option value="slate">スレート</option>
+            <option value="navy">ネイビー</option>
+            <option value="moss">モス</option>
+            <option value="plum">プラム</option>
+            <option value="wine">ワイン</option>
+            <option value="olive">オリーブ</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <div class="pi-note">
+        <b>押すと登録したテンポへ。長押しで今のテンポを記憶します。</b>
+        タップで見つけたテンポを数値を打たずに登録できます。
+    </div>
+
+    <div class="pi-note">
+        <b>今のテンポと一致していると外枠が光ります。</b><br>
+        拍数・音の有無・出力先は <b>Tap Metronome の設定画面</b>にあります。
+    </div>
+    <script src="palette.js"></script>
+</body>
+
+</html>
